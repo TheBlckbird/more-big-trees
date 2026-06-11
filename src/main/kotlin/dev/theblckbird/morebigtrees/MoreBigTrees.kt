@@ -19,6 +19,6 @@ class MoreBigTrees(modEventBus: IEventBus) {
     }
 
     init {
-        modEventBus.addListener(MoreBigTrees::gatherData)
+        modEventBus.addListener(::gatherData)
     }
 }

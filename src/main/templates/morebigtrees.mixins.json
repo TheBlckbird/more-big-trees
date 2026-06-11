@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "dev.theblckbird.morebigtrees.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "TreeGrowerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

@@ -13,6 +13,6 @@ class ModWorldGenProvider(output: PackOutput, registries: CompletableFuture<Hold
     ) {
     companion object {
         val BUILDER = RegistrySetBuilder()
-            .add(Registries.CONFIGURED_FEATURE, TreeFeatures::bootstrap)
+            .add(Registries.CONFIGURED_FEATURE, ModTreeFeatures::bootstrap)
     }
 }

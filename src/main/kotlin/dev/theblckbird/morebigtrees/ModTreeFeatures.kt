@@ -1,6 +1,5 @@
 package dev.theblckbird.morebigtrees
 
-import com.google.common.collect.ImmutableList
 import dev.theblckbird.morebigtrees.MoreBigTrees.Companion.MODID
 import net.minecraft.core.registries.Registries
 import net.minecraft.data.worldgen.BootstrapContext
@@ -16,11 +15,9 @@ import net.minecraft.world.level.levelgen.feature.configurations.TreeConfigurati
 import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize
 import net.minecraft.world.level.levelgen.feature.foliageplacers.MegaPineFoliagePlacer
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider
-import net.minecraft.world.level.levelgen.feature.treedecorators.AlterGroundDecorator
-import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator
 import net.minecraft.world.level.levelgen.feature.trunkplacers.GiantTrunkPlacer
 
-object TreeFeatures {
+object ModTreeFeatures {
     val MEGA_BIRCH_TREE = registerKey("mega_birch_tree")
 
     fun registerKey(name: String): ResourceKey<ConfiguredFeature<*, *>> {
@@ -30,16 +27,13 @@ object TreeFeatures {
     fun bootstrap(bootstrapContext: BootstrapContext<ConfiguredFeature<*, *>>) {
         context(bootstrapContext) {
             register(
-                MEGA_BIRCH_TREE,
-                Feature.TREE,
-                (TreeConfigurationBuilder(
+                MEGA_BIRCH_TREE, Feature.TREE, (TreeConfigurationBuilder(
                     BlockStateProvider.simple(Blocks.BIRCH_LOG),
                     GiantTrunkPlacer(13, 2, 14),
                     BlockStateProvider.simple(Blocks.BIRCH_LEAVES),
                     MegaPineFoliagePlacer(ConstantInt.of(0), ConstantInt.of(0), UniformInt.of(13, 17)),
                     TwoLayersFeatureSize(1, 1, 2)
-                )).decorators(ImmutableList.of<TreeDecorator?>(AlterGroundDecorator(BlockStateProvider.simple(Blocks.PODZOL))))
-                    .build()
+                )).build()
             )
         }
     }
