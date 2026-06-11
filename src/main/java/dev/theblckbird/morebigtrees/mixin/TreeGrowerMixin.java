@@ -3,7 +3,6 @@ package dev.theblckbird.morebigtrees.mixin;
 import dev.theblckbird.morebigtrees.ModTreeFeatures;
 import net.minecraft.data.worldgen.features.TreeFeatures;
 import net.minecraft.world.level.block.grower.TreeGrower;
-import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
